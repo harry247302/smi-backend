@@ -1,0 +1,36 @@
+const express = require("express");
+const blogsSchema = require("../schema/blog");
+const seoManager = require("../schema/SeoManager");
+const SeoRouter = express.Router();
+
+
+SeoRouter.post("/CreateSeoFormBlog", async (req, res) => {
+  try {
+    // 1. Find the blog
+    const blog = await blogsSchema.findById(req.body.blog_id);
+    if (!blog) {
+      return res.status(404).json({ message: "Blog not found" });
+    }
+
+    // 2. Create SEO doc
+    const seoDetails = new seoManager(req.body);
+    const seoData = await seoDetails.save();
+
+    // 3. Link SEO to blog
+    blog.blogSeoDetails = seoData._id;
+    const updatedBlog = await blog.save();
+
+    // 4. Respond
+    res.status(200).json({
+      message: "SEO linked to blog successfully ✅",
+      blog: updatedBlog,
+      seo: seoData
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(400).json({ message: error.message });
+  }
+});
+
+
+module.exports = SeoRouter;

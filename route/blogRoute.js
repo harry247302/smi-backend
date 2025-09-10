@@ -1,0 +1,84 @@
+const express = require('express');
+const blogsSchema = require('../schema/blog');
+const { upload,uploadBufferToCloudinary } = require('../config/cloudinary');
+const blogs_router = express.Router();
+
+blogs_router.post(
+  "/",
+  upload.fields([
+    { name: "small_image", maxCount: 1 },
+    { name: "large_image", maxCount: 1 },
+    { name: "banner", maxCount: 1 }   // ✅ new banner field
+  ]),
+  async (req, res) => {
+    try {
+      console.log(req.body,"++++++++++++++++++-+-+-+-+-+-+-+-+-+-+-+-+-+");
+      const smallImageUrl = req.files["small_image"]
+        ? await uploadBufferToCloudinary(req.files["small_image"][0].buffer, "blogs/small")
+        : null;
+
+      const largeImageUrl = req.files["large_image"]
+        ? await uploadBufferToCloudinary(req.files["large_image"][0].buffer, "blogs/large")
+        : null;
+
+      const bannerUrl = req.files["banner"]
+        ? await uploadBufferToCloudinary(req.files["banner"][0].buffer, "blogs/banner")
+        : null;
+
+      const newBlog = new blogsSchema({
+        blog_title: req.body.blog_title,
+        blog_title_url: req.body.blog_title_url,
+        blog_content: req.body.blog_content,
+        blogSeoDetails: req.body.blogSeoDetails,
+        small_image: smallImageUrl,
+        large_image: largeImageUrl,
+        banner: bannerUrl   
+      });
+      await newBlog.save();
+      
+      res.json(newBlog);
+    } catch (error) {
+      console.error(error);
+      res.status(500).send("Something went wrong!");
+    }
+  }
+);
+
+blogs_router.get("/", async (req,res)=>{
+  try {
+    const data = await blogsSchema.find()
+    console.log("asdfasdfasd---------------------------")
+    res.send(data)
+  } catch (error) {
+    console.log(error)
+  }
+})
+
+blogs_router.post('/createBlog', async (req, res) => {
+  try {
+    const data= new blogsSchema(req.body);
+    await data.save();
+    res.status(201).json({ message: 'blogs added successfully', data });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Something went wrong!');
+  }
+});
+
+blogs_router.delete('/deleteBlog/:id', async (req, res) => {
+  try {
+    console.log(req.params,"+++++++++++++++++++++++++++++++++++++++++++++");
+    const  id  = req.params.id;
+    const deleteBlogs = await blogsSchema.findByIdAndDelete(id);
+    if (!deleteBlogs) {
+      return res.status(404).json({ message: 'Description not found' });
+    }
+    
+    res.json({ message: ' Deleted successfully', data: deleteBlogs });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Something went wrong!');
+  }
+});
+
+module.exports = blogs_router;
