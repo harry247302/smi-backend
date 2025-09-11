@@ -21,7 +21,7 @@ oAuth2Client.setCredentials({ refresh_token: process.env.GOOGLE_REFRESH_TOKEN })
 
 
 app.use(cors({
-  origin: ["http://localhost:5173","http://localhost:3000"],
+  origin: ["http://localhost:5173","http://localhost:3000","https://smilessence.co.in"],
   methods: ["GET", "POST", "PUT", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization", "blog_content-type"] // ✅ Add the custom header here
 }));

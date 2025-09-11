@@ -53,6 +53,22 @@ blogs_router.get("/", async (req,res)=>{
     console.log(error)
   }
 })
+blogs_router.get("/getBlogById/:id", async (req,res)=>{
+  const { id } = req.params;
+  try {
+    const blog = await blogsSchema.findById(id);
+
+    if (!blog) {
+      return res.status(404).json({ message: "Blog not found" });
+    }
+
+    res.status(200).json(blog);
+  } catch (error) {
+    console.error("Error fetching blog by ID:", error);
+    res.status(500).json({ message: "Server Error" });
+  }
+})
+
 
 blogs_router.post('/createBlog', async (req, res) => {
   try {
