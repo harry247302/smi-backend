@@ -7,6 +7,8 @@ const SeoRouter = express.Router();
 SeoRouter.post("/CreateSeoFormBlog", async (req, res) => {
   try {
     // 1. Find the blog
+    console.log(req.body);
+    
     const blog = await blogsSchema.findById(req.body.blog_id);
     if (!blog) {
       return res.status(404).json({ message: "Blog not found" });
