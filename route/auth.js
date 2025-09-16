@@ -1,8 +1,9 @@
 const express = require("express");
-const { default: Admin } = require("../schema/auth");
+
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken")
 const { admin } = require("googleapis/build/src/apis/admin/index.js");
+const Admin = require("../schema/auth");
 const adminRouter = express.Router();
 
 adminRouter.post("/sign-up", async (req, res) => {
