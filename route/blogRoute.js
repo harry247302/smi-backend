@@ -2,6 +2,7 @@ const express = require('express');
 const blogsSchema = require('../schema/blog');
 const { upload,uploadBufferToCloudinary } = require('../config/cloudinary');
 const { authMiddleWare } = require('../middleware/middleware');
+// const { authMiddleWare } = require('../middleware/middleware');
 const blogs_router = express.Router();
 
 blogs_router.post(
@@ -45,7 +46,7 @@ blogs_router.post(
   }
 );
 
-blogs_router.get("/",authMiddleWare, authMiddleWare, async (req, res) => {
+blogs_router.get("/",authMiddleWare, async (req, res) => {
   try {
     const data = await blogsSchema
       .find()

@@ -1,8 +1,11 @@
-export const authMiddleWare = (req,res)=>{
- const token = req.cookies.token;
+const jwt = require("jsonwebtoken");
+
+const authMiddleWare = (req, res, next) => {
+  const token = req.cookies?.token;
   if (!token) {
     return res.status(401).json({ message: "Unauthorized" });
   }
+
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     req.user = decoded; // store user data
@@ -10,4 +13,6 @@ export const authMiddleWare = (req,res)=>{
   } catch (err) {
     return res.status(403).json({ message: "Invalid token" });
   }
-}
+};
+
+module.exports = { authMiddleWare };
