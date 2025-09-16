@@ -46,7 +46,7 @@ blogs_router.post(
   }
 );
 
-blogs_router.get("/",authMiddleWare, async (req, res) => {
+blogs_router.get("/", async (req, res) => {
   try {
     const data = await blogsSchema
       .find()
@@ -59,7 +59,7 @@ blogs_router.get("/",authMiddleWare, async (req, res) => {
   }
 });
 
-blogs_router.get("/getBlogById/:id",authMiddleWare, async (req,res)=>{
+blogs_router.get("/getBlogById/:id", async (req,res)=>{
   const { id } = req.params;
   try {
     const blog = await blogsSchema.findById(id);
