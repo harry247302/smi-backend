@@ -1,6 +1,7 @@
 const express = require('express');
 const blogsSchema = require('../schema/blog');
 const { upload,uploadBufferToCloudinary } = require('../config/cloudinary');
+const { authMiddleWare } = require('../middleware/middleware');
 const blogs_router = express.Router();
 
 blogs_router.post(
@@ -9,7 +10,7 @@ blogs_router.post(
     { name: "small_image", maxCount: 1 },
     { name: "large_image", maxCount: 1 },
     { name: "banner", maxCount: 1 }   // ✅ new banner field
-  ]),
+  ]),authMiddleWare,
   async (req, res) => {
     try {
       console.log(req.body,"++++++++++++++++++-+-+-+-+-+-+-+-+-+-+-+-+-+");
@@ -44,16 +45,20 @@ blogs_router.post(
   }
 );
 
-blogs_router.get("/", async (req,res)=>{
+blogs_router.get("/",authMiddleWare, authMiddleWare, async (req, res) => {
   try {
-    const data = await blogsSchema.find()
-    console.log("asdfasdfasd---------------------------")
-    res.send(data)
+    const data = await blogsSchema
+      .find()
+      .populate("blogSeoDetails");  // <--- populate here
+
+    res.send(data);
   } catch (error) {
-    console.log(error)
+    console.error(error);
+    res.status(500).send({ message: "Server error" });
   }
-})
-blogs_router.get("/getBlogById/:id", async (req,res)=>{
+});
+
+blogs_router.get("/getBlogById/:id",authMiddleWare, async (req,res)=>{
   const { id } = req.params;
   try {
     const blog = await blogsSchema.findById(id);
@@ -70,7 +75,7 @@ blogs_router.get("/getBlogById/:id", async (req,res)=>{
 })
 
 
-blogs_router.post('/createBlog', async (req, res) => {
+blogs_router.post('/createBlog',authMiddleWare, async (req, res) => {
   try {
     const data= new blogsSchema(req.body);
     await data.save();
@@ -81,7 +86,7 @@ blogs_router.post('/createBlog', async (req, res) => {
   }
 });
 
-blogs_router.delete('/deleteBlog/:id', async (req, res) => {
+blogs_router.delete('/deleteBlog/:id',authMiddleWare, async (req, res) => {
   try {
     console.log(req.params,"+++++++++++++++++++++++++++++++++++++++++++++");
     const  id  = req.params.id;

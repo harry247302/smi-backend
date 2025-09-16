@@ -1,10 +1,11 @@
 const express = require("express");
 const blogsSchema = require("../schema/blog");
 const seoManager = require("../schema/SeoManager");
+const { authMiddleWare } = require("../middleware/middleware");
 const SeoRouter = express.Router();
 
 
-SeoRouter.post("/CreateSeoFormBlog", async (req, res) => {
+SeoRouter.post("/CreateSeoFormBlog", authMiddleWare, async (req, res) => {
   try {
     // 1. Find the blog
     console.log(req.body);

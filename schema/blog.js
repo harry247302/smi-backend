@@ -21,7 +21,7 @@ const blogs = mongoose.Schema({
     },
     blogSeoDetails:{
         type:mongoose.Schema.Types.ObjectId,
-        ref:"blogSeoDetails"
+        ref: "seoManager", 
     }
     
 })

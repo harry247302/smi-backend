@@ -8,7 +8,9 @@ const { google } = require('googleapis');
 const app = express();
 const cors = require('cors');   // ✅ Import cors
 const enquiryRouter = require('./route/enquiry');
-
+const admin_router = require('./route/auth');
+const cookieParser  =  require("cookie-parser");
+app.use(cookieParser());
 app.use(express.json());
 
 const oAuth2Client = new google.auth.OAuth2(
@@ -21,11 +23,18 @@ oAuth2Client.setCredentials({ refresh_token: process.env.GOOGLE_REFRESH_TOKEN })
 
 
 
-app.use(cors({
-  origin: ["http://localhost:5173","http://localhost:3000","https://login.smilessence.co.in"],
-  methods: ["GET", "POST", "PUT", "DELETE"],
-  allowedHeaders: ["Content-Type", "Authorization", "blog_content-type"] // ✅ Add the custom header here
-}));
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "http://localhost:3000",
+      "https://login.smilessence.co.in",
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization", "blog_content-type"],
+    credentials: true, // 🔥 must be true when using cookies
+  })
+);
 
 
 
@@ -60,7 +69,7 @@ app.get("/",(req,res)=>{
 app.use("/blogs", blogs_router);
 app.use("/SeoRouter",SeoRouter)
 app.use("/enquiry",enquiryRouter)
-
+app.use("/admin",admin_router)
 const PORT = 8003;
 app.listen(PORT, () => {
   console.log(`✅ Server is running at ${PORT}`);
