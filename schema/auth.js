@@ -6,4 +6,4 @@ const adminSchema = new mongoose.Schema({
   pwd: { type: String, required: true }
 });
 const Admin = mongoose.model("Admin", adminSchema);
-module.exports= Admin;
+module.exports = Admin;

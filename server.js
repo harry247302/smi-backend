@@ -10,18 +10,9 @@ const cors = require('cors');   // ✅ Import cors
 const enquiryRouter = require('./route/enquiry');
 const admin_router = require('./route/auth');
 const cookieParser  =  require("cookie-parser");
+
 app.use(cookieParser());
 app.use(express.json());
-
-const oAuth2Client = new google.auth.OAuth2(
-  "89016747254-q1gbme7o595h317ggfsn67e8e5el7r14.apps.googleusercontent.com",
-  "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",
-  "http://localhost:5173/oauth2callback"
-);
-
-oAuth2Client.setCredentials({ refresh_token: process.env.GOOGLE_REFRESH_TOKEN });
-
-
 
 app.use(
   cors({
@@ -48,7 +39,7 @@ app.get("/", (req, res) => {
   }
 });
 
-app.use(bodyParser.json())
+// app.use(bodyParser.json())
 
 const databaseConnection = async ()=>{
   try {

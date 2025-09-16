@@ -1,12 +1,14 @@
 const express = require('express');
 const enquiries = require('../schema/enquiry');
+const { authMiddleWare } = require('../middleware/middleware.js');
 
 // const enquiries = require('../schema/enquiry');
 const enquiryRouter = express.Router();
 
 
-enquiryRouter.post ("/", async(req,res)=>{
+enquiryRouter.post ("/", authMiddleWare ,  async(req,res)=>{
     try {
+
         const data = new enquiries(req.body)
         await data.save()
         res.send({data,success:true})
@@ -15,7 +17,7 @@ enquiryRouter.post ("/", async(req,res)=>{
     }
 })
 
-enquiryRouter.get("/", async (req,res)=>{
+enquiryRouter.get("/", authMiddleWare , async (req,res)=>{
      try {
     const enquiry = await enquiries.find().sort({ createdAt: -1 });
     res.status(200).json({

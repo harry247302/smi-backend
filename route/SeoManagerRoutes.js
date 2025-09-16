@@ -1,7 +1,7 @@
 const express = require("express");
 const blogsSchema = require("../schema/blog");
 const seoManager = require("../schema/SeoManager");
-const { authMiddleWare } = require("../middleware/middleware");
+const { authMiddleWare } = require("../middleware/middleware.js");
 const SeoRouter = express.Router();
 
 

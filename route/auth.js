@@ -2,7 +2,7 @@ const express = require("express");
 
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken")
-const { admin } = require("googleapis/build/src/apis/admin/index.js");
+// const { admin } = require("googleapis/build/src/apis/admin/index.js");
 const Admin = require("../schema/auth");
 const adminRouter = express.Router();
 
@@ -25,15 +25,15 @@ adminRouter.post("/sign-up", async (req, res) => {
     const userModel = new Admin({ name, email, pwd: hashedPwd });
     await userModel.save();
 
-    res.status(201).json({ message: "Signup successful", success: true,userModel });
+    res.status(201).json({ message: "Signup successful", success: true, userModel });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Server error", success: false });
   }
 });
 
-adminRouter.post("/login",async (req,res)=>{
-   try {
+adminRouter.post("/login", async (req, res) => {
+  try {
     const { email, pwd } = req.body;
     const errMessage = "Auth failed, email or password is wrong";
 
@@ -57,10 +57,11 @@ adminRouter.post("/login",async (req,res)=>{
     // set cookie
     res.cookie("token", jwtToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      secure: false, // ❗️use `true` only in production with HTTPS
+      sameSite: "lax", // ❗️more forgiving than 'none' for dev
       maxAge: 60 * 60 * 1000,
     });
+
 
     res.json({ message: "Login successful", success: true, token: jwtToken });
   } catch (error) {
@@ -70,16 +71,16 @@ adminRouter.post("/login",async (req,res)=>{
 })
 
 
-adminRouter.get("/checkAuth", async(req,res)=>{
+adminRouter.get("/checkAuth", async (req, res) => {
   try {
-    console.log(req.cookies,"---------------------------");
-    const token = req.cookies.token; 
-    
+    // console.log(req.cookies, "---------------------------");
+    const token = req.cookies.token;
+
     if (!token) return res.status(401).json({ success: false, message: "No token" });
 
-    const decoded = jwt.verify(token,"ghopghopghopghop",);
-    console.log("+++++++++++++++++++++++++++++++++++++");
-    
+    const decoded = jwt.verify(token, "ghopghopghopghop",);
+    // console.log("+++++++++++++++++++++++++++++++++++++");
+
     return res.json({ success: true, user: decoded });
   } catch (err) {
     console.log(err.message)

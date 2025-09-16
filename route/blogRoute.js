@@ -1,7 +1,7 @@
 const express = require('express');
 const blogsSchema = require('../schema/blog');
 const { upload,uploadBufferToCloudinary } = require('../config/cloudinary');
-const { authMiddleWare } = require('../middleware/middleware');
+const { authMiddleWare } = require('../middleware/middleware.js');
 // const { authMiddleWare } = require('../middleware/middleware');
 const blogs_router = express.Router();
 
@@ -14,7 +14,7 @@ blogs_router.post(
   ]),authMiddleWare,
   async (req, res) => {
     try {
-      console.log(req.body,"++++++++++++++++++-+-+-+-+-+-+-+-+-+-+-+-+-+");
+      // console.log(req.files,"++++++++++++++++++-+-+-+-+-+-+-+-+-+-+-+-+-+");
       const smallImageUrl = req.files["small_image"]
         ? await uploadBufferToCloudinary(req.files["small_image"][0].buffer, "blogs/small")
         : null;
@@ -37,7 +37,7 @@ blogs_router.post(
         banner: bannerUrl   
       });
       await newBlog.save();
-      
+        
       res.json(newBlog);
     } catch (error) {
       console.error(error);
