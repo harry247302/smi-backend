@@ -29,6 +29,7 @@ app.use(
       "http://localhost:5173",
       "http://localhost:3000",
       "https://login.smilessence.co.in",
+      "https://web.smilessence.co.in"
     ],
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization", "blog_content-type"],
