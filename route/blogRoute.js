@@ -87,7 +87,7 @@ blogs_router.post('/createBlog',authMiddleWare, async (req, res) => {
   }
 });
 
-blogs_router.delete('/deleteBlog/:id',authMiddleWare, async (req, res) => {
+blogs_router.delete('/ /:id',authMiddleWare, async (req, res) => {
   try {
     console.log(req.params,"+++++++++++++++++++++++++++++++++++++++++++++");
     const  id  = req.params.id;

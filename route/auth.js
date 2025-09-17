@@ -8,7 +8,7 @@ const adminRouter = express.Router();
 
 adminRouter.post("/sign-up", async (req, res) => {
   try {
-    const { name, email, pwd } = req.body;
+    // const { name, email, pwd } = req.body;
 
 
     const user = await Admin.findOne({ email });
@@ -70,6 +70,22 @@ adminRouter.post("/login", async (req, res) => {
   }
 })
 
+
+adminRouter.post("/logout", async (req, res) => {
+  try {
+    // Clear the cookie by setting it to empty and expiring it immediately
+    res.clearCookie("token", {
+      httpOnly: true,
+      secure: false, // set `true` if using HTTPS in production
+      sameSite: "lax",
+    });
+
+    res.json({ message: "Logout successful", success: true });
+  } catch (error) {
+    console.error("Logout error:", error);
+    res.status(500).json({ message: "Server error", success: false });
+  }
+});
 
 adminRouter.get("/checkAuth", async (req, res) => {
   try {
