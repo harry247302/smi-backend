@@ -6,7 +6,7 @@ const { authMiddleWare } = require('../middleware/middleware.js');
 const enquiryRouter = express.Router();
 
 
-enquiryRouter.post ("/", authMiddleWare ,  async(req,res)=>{
+enquiryRouter.post ("/" ,  async(req,res)=>{
     try {
 
         const data = new enquiries(req.body)
