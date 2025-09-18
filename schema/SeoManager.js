@@ -14,6 +14,9 @@ const SeoManager = mongoose.Schema({
         type: [String],  
         default: []
     },
+    metaKeywords: {
+         type: String
+    },
     ogTitle:{
         type:String
     },
