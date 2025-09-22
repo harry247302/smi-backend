@@ -2,9 +2,9 @@ const jwt = require("jsonwebtoken");
 
 const authMiddleWare = (req, res, next) => {
 
-  // console.log(req,"------------")
+  console.log(req,"------------")
   const token = req.cookies?.token;
-  // console.log(token, "token--------------------")
+  console.log(token, "token--------------------")
 
 
   // console.log(req.cookies,"++++///////////////////////////");

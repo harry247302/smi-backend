@@ -31,7 +31,7 @@ const fileFilter = (req, file, cb) => {
 // Multer setup
 const upload = multer({
   storage,
-  limits: { fileSize: 2 * 1024 * 1024 }, // 2MB
+limits: { fileSize: 6 * 1024 * 1024 }, // 6MBcl
   fileFilter,
 });
 

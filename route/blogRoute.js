@@ -59,10 +59,12 @@ blogs_router.get("/", async (req, res) => {
   }
 });
 
-blogs_router.get("/getBlogById/:id", async (req,res)=>{
+blogs_router.get("/getBlogById/:id", async (req, res) => {
   const { id } = req.params;
   try {
-    const blog = await blogsSchema.findById(id);
+    const blog = await blogsSchema
+      .findById(id)
+      .populate("blogSeoDetails"); // 👈 populate SEO details
 
     if (!blog) {
       return res.status(404).json({ message: "Blog not found" });
@@ -73,7 +75,8 @@ blogs_router.get("/getBlogById/:id", async (req,res)=>{
     console.error("Error fetching blog by ID:", error);
     res.status(500).json({ message: "Server Error" });
   }
-})
+});
+
 
 
 blogs_router.post('/createBlog',authMiddleWare, async (req, res) => {

@@ -10,6 +10,7 @@ const cors = require('cors');   // ✅ Import cors
 const enquiryRouter = require('./route/enquiry');
 const admin_router = require('./route/auth');
 const cookieParser  =  require("cookie-parser");
+const serviceRouter = require('./route/serviceRoute');
 
 app.use(cookieParser());
 app.use(express.json());
@@ -63,6 +64,7 @@ app.use("/blogs", blogs_router);
 app.use("/SeoRouter",SeoRouter)
 app.use("/enquiry",enquiryRouter)
 app.use("/admin",admin_router)
+app.use("/service",serviceRouter)
 const PORT = 8003;
 app.listen(PORT, () => {
   console.log(`✅ Server is running at ${PORT}`);

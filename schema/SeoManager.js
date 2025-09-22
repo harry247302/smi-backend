@@ -1,49 +1,50 @@
+const { boolean } = require("joi");
 const { default: mongoose } = require("mongoose");
 
 const SeoManager = mongoose.Schema({
-    page_title:{
-        type:String
+    page_title: {
+        type: String
     },
-    metaDes:{
-        type:String
+    metaDes: {
+        type: String
     },
-    cannicalUrl:{
-        type:String
+    cannicalUrl: {
+        type: String
     },
     tags: {
-        type: [String],  
+        type: [String],
         default: []
     },
     metaKeywords: {
-         type: String
+        type: String
     },
-    ogTitle:{
-        type:String
+    ogTitle: {
+        type: String
     },
-    ogDes:{
-        type:String
+    ogDes: {
+        type: String
     },
-    OgImageUrl:{
-        type:String
+    OgImageUrl: {
+        type: String
     },
-    OgType:{
-        type:String,
+    OgType: {
+        type: String,
         default: "website"
     },
     hreflang: {
         type: String,
-        default: "en-us" 
+        default: "en-us"
     },
     mobileFriendly: {
         type: String,
         default: "yes"
     },
     xmlSitemap: {
-        type: String 
+        type: String
     },
-    ampUrl: { 
-        type: String 
-    },   
+    ampUrl: {
+        type: String
+    },
     copyright: {
         type: String
     },
@@ -51,7 +52,7 @@ const SeoManager = mongoose.Schema({
         type: String
     },
     googleSiteVerification: {
-     type: String
+        type: String
     },
     schemaMaprkup: {
         type: String
@@ -59,21 +60,41 @@ const SeoManager = mongoose.Schema({
     cspHeader: {
         type: String
     },
-    enableHTTP3: { 
+    enableHTTP3: {
         type: Boolean,
         default: false
+    },
+    OgImageWidth:{
+  type: String
+    },
+    OgImageHeight:{
+  type: String
+    },
+
+    OgImageType:{
+  type: String
     },
     enableBrotli: {
         type: Boolean,
         default: false
     },
     securityTxt: {
-     type: String
-    }
-    
+        type: String
+    },
+    robotsMeta: {
+        index: {
+            type: Boolean,
+            default: false
+        },
+        follow: {
+            type: Boolean,
+            default: false
+        }
+    },
+
 })
 
-const seoManager = mongoose.model("seoManager",SeoManager)
+const seoManager = mongoose.model("seoManager", SeoManager)
 module.exports = seoManager
 
 // const mongoose = require('mongoose');
@@ -85,7 +106,7 @@ module.exports = seoManager
 //   metaKeywords: { type: [String], default: [] },
 //   description: { type: String, required: true },
 //   canonicalUrl: { type: String },
-//   robots: { type: String, default: "index, follow" },
+
 //   language: { type: String, default: "en-US" },
 //   geoRegion: { type: String, default: "" },
 
