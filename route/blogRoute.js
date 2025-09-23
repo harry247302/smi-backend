@@ -46,6 +46,64 @@ blogs_router.post(
   }
 );
 
+blogs_router.put(
+  "/:id",
+  upload.fields([
+    { name: "small_image", maxCount: 1 },
+    { name: "large_image", maxCount: 1 },
+    { name: "banner", maxCount: 1 }
+  ]),
+  authMiddleWare,
+  async (req, res) => {
+    try {
+      const blogId = req.params.id;
+
+      // Fetch the existing blog first
+      const existingBlog = await blogsSchema.findById(blogId);
+      if (!existingBlog) return res.status(404).json({ message: "Blog not found" });
+
+      // Upload new files if present, otherwise keep old ones
+      const smallImageUrl = req.files["small_image"]
+        ? await uploadBufferToCloudinary(req.files["small_image"][0].buffer, "blogs/small")
+        : existingBlog.small_image;
+
+      const largeImageUrl = req.files["large_image"]
+        ? await uploadBufferToCloudinary(req.files["large_image"][0].buffer, "blogs/large")
+        : existingBlog.large_image;
+
+      const bannerUrl = req.files["banner"]
+        ? await uploadBufferToCloudinary(req.files["banner"][0].buffer, "blogs/banner")
+        : existingBlog.banner;
+
+      // Preserve blogSeoDetails if not provided or empty
+      const blogSeoDetailsToUpdate = (req.body.blogSeoDetails && Object.keys(req.body.blogSeoDetails).length > 0)
+        ? req.body.blogSeoDetails
+        : existingBlog.blogSeoDetails;
+
+      // Update document
+      const updatedBlog = await blogsSchema.findByIdAndUpdate(
+        blogId,
+        {
+          blog_title: req.body.blog_title || existingBlog.blog_title,
+          blog_title_url: req.body.blog_title_url || existingBlog.blog_title_url,
+          blog_content: req.body.blog_content || existingBlog.blog_content,
+          blogSeoDetails: blogSeoDetailsToUpdate,
+          small_image: smallImageUrl,
+          large_image: largeImageUrl,
+          banner: bannerUrl
+        },
+        { new: true } // Return updated document
+      );
+
+      res.json(updatedBlog);
+    } catch (error) {
+      console.error("Error updating blog:", error);
+      res.status(500).send("Something went wrong!");
+    }
+  }
+);
+
+
 blogs_router.get("/", async (req, res) => {
   try {
     const data = await blogsSchema
