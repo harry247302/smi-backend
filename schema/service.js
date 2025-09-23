@@ -1,6 +1,9 @@
 const { default: mongoose } = require("mongoose");
 
 const services = mongoose.Schema({
+    slug:{
+        type:String
+    },
     service_title:{
         type:String
     },

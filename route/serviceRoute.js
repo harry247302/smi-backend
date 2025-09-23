@@ -4,7 +4,16 @@ const serviceRouter = express.Router();
 const { upload, uploadBufferToCloudinary } = require('../config/cloudinary');
 const { authMiddleWare } = require("../middleware/middleware");
 
-
+// Slugify function
+function slugify(text) {
+  return text
+    .toString()
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-');
+}
 // ================== CREATE API ==================
 serviceRouter.post(
   "/create",
@@ -27,8 +36,10 @@ serviceRouter.post(
       const sideImageUrl = req.files["side_image"]
         ? await uploadBufferToCloudinary(req.files["side_image"][0].buffer, "services/side")
         : null;
-
+      console.log(req.body, "=================++++++++++++++");
+      
       const newService = new service({
+         slug: slugify(req.body.service_title),
         service_title: req.body.service_title,
         service_content: req.body.service_content,
         small_image: smallImageUrl,
@@ -45,27 +56,26 @@ serviceRouter.post(
   }
 );
 
-
-serviceRouter.get("/get/:id", async (req, res) => {
+serviceRouter.get("/get/:slug", async (req, res) => {
   try {
-    const id = req.params.id;
-    const toTitleCase = (str) => {
-      return str
-        .split("-")
-        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ");
-    };
-    const titile = toTitleCase(id)
-    const serviceData = await service.find({ service_title: titile}).populate('serviceSeoDetails');
-    console.log(serviceData);
+    const { slug } = req.params;
+console.log(slug,"+++++++++++++++++++++++");
 
+    const serviceData = await service.findOne({ slug }).populate("serviceSeoDetails");
+    console.log(serviceData,"+++++++++++++++++++++++");
     if (!serviceData) {
       return res.status(404).json({ message: "Service not found" });
     }
 
-    res.json({ message: "Service fetched successfully", data: serviceData });
+    res.json({
+      message: "Service fetched successfully",
+      data: serviceData,
+    });
   } catch (error) {
-    res.status(500).json({ message: "Error fetching service", error: error.message });
+    res.status(500).json({
+      message: "Error fetching service",
+      error: error.message,
+    });
   }
 });
 
