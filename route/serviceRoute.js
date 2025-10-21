@@ -39,7 +39,7 @@ serviceRouter.post(
       console.log(req.body, "=================++++++++++++++");
       
       const newService = new service({
-         slug: slugify(req.body.service_title),
+         slug: req.body.service_title_url,
         service_title: req.body.service_title,
         service_content: req.body.service_content,
         small_image: smallImageUrl,
@@ -137,16 +137,22 @@ serviceRouter.put(
     }
   }
 );
-
-// ================== MULTI DELETE API ==================
 serviceRouter.delete("/deleteMany/:id", async (req, res) => {
   try {
-    const data = await service.findByIdAndDelete(req.params.id)
-    res.send(data, "+++++++++++++++++++++++++++++++++")
+    console.log(req, "===================");
+    
+    const deletedService = await service.findByIdAndDelete(req.params.id);
+    if (!deletedService) {
+      return res.status(404).json({ message: "Service not found" });
+    }
+    res.json({ message: "Service deleted successfully", data: deletedService });
   } catch (error) {
-    console.log(error)
+    console.error(error);
+    res.status(500).json({ message: "Server error", error: error.message });
   }
-})
+});
+
+
 serviceRouter.get("/", async (req, res) => {
   try {
     const data = await service

@@ -4,7 +4,16 @@ const { upload,uploadBufferToCloudinary } = require('../config/cloudinary');
 const { authMiddleWare } = require('../middleware/middleware.js');
 // const { authMiddleWare } = require('../middleware/middleware');
 const blogs_router = express.Router();
-
+// Slugify function
+function slugify(text) {
+  return text
+    .toString()
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-');
+}
 blogs_router.post(
   "/",
   upload.fields([
@@ -29,13 +38,14 @@ blogs_router.post(
 
       const newBlog = new blogsSchema({
         blog_title: req.body.blog_title,
-        blog_title_url: req.body.blog_title_url,
+        blog_title_url:req.body.blog_title,
         blog_content: req.body.blog_content,
         blogSeoDetails: req.body.blogSeoDetails,
         small_image: smallImageUrl,
         large_image: largeImageUrl,
         banner: bannerUrl   
       });
+      // console.log(newBlog,"=================++++++++++++++");  
       await newBlog.save();
         
       res.json(newBlog);
@@ -117,20 +127,20 @@ blogs_router.get("/", async (req, res) => {
   }
 });
 
-blogs_router.get("/getBlogById/:id", async (req, res) => {
-  const { id } = req.params;
-  try {
-    const blog = await blogsSchema
-      .findById(id)
-      .populate("blogSeoDetails"); // 👈 populate SEO details
+blogs_router.get("/getBlogById/:url", async (req, res) => {
+  const { url } = req.params;
 
+  try {
+    console.log("Fetching blog by URL:", url);
+    const blog = await blogsSchema
+    .findOne({ blog_title_url: url })
+    .populate("blogSeoDetails");
     if (!blog) {
       return res.status(404).json({ message: "Blog not found" });
     }
-
     res.status(200).json(blog);
   } catch (error) {
-    console.error("Error fetching blog by ID:", error);
+    console.error("Error fetching blog by URL:", error);
     res.status(500).json({ message: "Server Error" });
   }
 });
